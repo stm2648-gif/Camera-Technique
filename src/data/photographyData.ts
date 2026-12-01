@@ -155,8 +155,14 @@ const IMAGE_ASSET_MODULES = import.meta.glob('/src/assets/images/*.jpg', {
   import: 'default',
 }) as Record<string, string>;
 
+const withBaseUrl = (assetPath: string): string => {
+  if (!assetPath.startsWith('/')) return assetPath;
+  const base = import.meta.env.BASE_URL || '/';
+  return `${base.replace(/\/$/, '')}/${assetPath.replace(/^\//, '')}`;
+};
+
 const resolveImageAsset = (assetPath: string): string =>
-  IMAGE_ASSET_MODULES[assetPath] || assetPath;
+  IMAGE_ASSET_MODULES[assetPath] || withBaseUrl(assetPath);
 
 const RAW_GENERATED_IMAGES = {
   heroEditorial: '/src/assets/images/hero_camera_editorial_1793680179830.jpg',
