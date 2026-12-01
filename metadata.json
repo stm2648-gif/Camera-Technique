@@ -1,0 +1,6 @@
+{
+  "name": "FRAME & JOURNEY — 2030 맞춤형 카메라 & 출사 스케줄러",
+  "description": "2030 카메라 입문자를 위한 맞춤형 카메라 추천, 촬영 기법 시뮬레이션, 최적 여행지 큐레이션 및 드래그앤드롭 출사 일정 플래너",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
